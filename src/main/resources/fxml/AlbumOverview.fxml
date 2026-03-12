@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.serdar.cdrandomizer.cdrandomizerfrontend.controller.AlbumOverviewController">
+
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="10">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <Label text="CD / Album Randomizer" styleClass="app-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="Album toevoegen"
+                    styleClass="btn-primary"
+                    onAction="#openAddAlbum"/>
+
+            <Button text="Random Album"
+                    styleClass="btn-random"
+                    onAction="#openRandomAlbum"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <TableView fx:id="albumTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="coverColumn" text="Cover"/>
+                    <TableColumn fx:id="titleColumn" text="Titel"/>
+                    <TableColumn fx:id="artistColumn" text="Artiest"/>
+                    <TableColumn fx:id="genreColumn" text="Genre"/>
+                    <TableColumn fx:id="yearColumn" text="Jaar"/>
+                    <TableColumn fx:id="moodColumn" text="Mood"/>
+                    <TableColumn fx:id="actionsColumn" text="Acties"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="bottom-bar" alignment="CENTER_LEFT" spacing="10">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+            <Label fx:id="statusLabel" text="Albums geladen..." styleClass="status-label"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

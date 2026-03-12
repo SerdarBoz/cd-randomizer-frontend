@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.serdar.cdrandomizer.cdrandomizerfrontend.controller.AddAlbumController"
+      spacing="15">
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Label text="Album toevoegen" styleClass="screen-title"/>
+
+    <GridPane hgap="10" vgap="12">
+
+        <Label text="Titel *" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="form-label"/>
+        <TextField fx:id="titleField"
+                   promptText="bv. fearless"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1"
+                   prefWidth="280"/>
+
+        <Label text="Artiest *" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="form-label"/>
+        <TextField fx:id="artistField"
+                   promptText="bv. Taylor Swift"
+                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Genre" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="form-label"/>
+        <ComboBox fx:id="genreComboBox"
+                  promptText="Kies een genre"
+                  GridPane.rowIndex="2" GridPane.columnIndex="1"
+                  prefWidth="280"/>
+
+        <Label text="Jaar *" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="form-label"/>
+        <TextField fx:id="yearField"
+                   promptText="bv. 2010"
+                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Mood" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="form-label"/>
+        <ComboBox fx:id="moodComboBox"
+                  promptText="Kies een mood"
+                  GridPane.rowIndex="4" GridPane.columnIndex="1"
+                  prefWidth="280"/>
+
+        <Label text="Cover URL" GridPane.rowIndex="5" GridPane.columnIndex="0" styleClass="form-label"/>
+        <TextField fx:id="coverUrlField"
+                   promptText="https://..."
+                   GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+    </GridPane>
+
+    <Label fx:id="errorLabel" styleClass="error-label" text="" wrapText="true"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Annuleren"
+                styleClass="btn-secondary"
+                onAction="#cancel"/>
+        <Button text="Opslaan"
+                styleClass="btn-primary"
+                onAction="#saveAlbum"/>
+    </HBox>
+
+</VBox>

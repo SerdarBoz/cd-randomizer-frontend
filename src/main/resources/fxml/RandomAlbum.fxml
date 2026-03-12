@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<?import javafx.scene.image.ImageView?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.serdar.cdrandomizer.cdrandomizerfrontend.controller.RandomAlbumController"
+      spacing="20"
+      alignment="CENTER">
+
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <Label text="Random Album" styleClass="screen-title"/>
+    <Label text="Weet je niet wat je wil luisteren? Laat het lot beslissen!"
+           styleClass="subtitle" wrapText="true"/>
+
+    <VBox fx:id="resultCard" styleClass="result-card"
+          spacing="8" alignment="CENTER"
+          visible="false">
+
+        <ImageView fx:id="coverImageView"
+                   fitWidth="180"
+                   fitHeight="180"
+                   preserveRatio="true"/>
+
+        <Label fx:id="resultTitle" styleClass="result-title" text=""/>
+        <Label fx:id="resultArtist" styleClass="result-artist" text=""/>
+
+        <HBox spacing="15" alignment="CENTER">
+            <Label fx:id="resultGenre" styleClass="result-tag" text=""/>
+            <Label fx:id="resultMood" styleClass="result-tag" text=""/>
+            <Label fx:id="resultYear" styleClass="result-tag" text=""/>
+        </HBox>
+
+    </VBox>
+
+    <Button fx:id="randomButton"
+            text="Kies een Random Album!"
+            styleClass="btn-random-big"
+            onAction="#pickRandomAlbum"/>
+
+    <Label fx:id="statusLabel" styleClass="status-label" text=""/>
+
+</VBox>
